@@ -2,6 +2,7 @@ interface TransactionInputPanelProps {
   rawInput: string;
   setRawInput: (value: string) => void;
   onLoadExample: () => void;
+  onLoadPreset: (rawInput: string) => void;
   onAnalyze: () => Promise<void>;
   isAnalyzing: boolean;
   analysisStep: number;
@@ -13,10 +14,29 @@ const steps = [
   "Agen Auditor memeriksa kewajaran pos...",
 ];
 
+const presets = [
+  {
+    label: "Kedai Kopi Ramai",
+    input:
+      "Hari ini jual 82 gelas kopi susu 1.230.000, jual 25 gelas teh 325.000, beli susu UHT dan gula 280.000, bayar listrik 175.000, beli es batu 35.000",
+  },
+  {
+    label: "Toko Kelontong + Ada Pengeluaran Janggal",
+    input:
+      "Terima penjualan sembako 3.850.000, bayar belanja stok barang 2.100.000, bayar ongkir 180.000, transfer ke rekening pribadi 750.000, ambil tunai 2.500.000 tanpa keterangan",
+  },
+  {
+    label: "Warung Makan Harian",
+    input:
+      "Penjualan nasi ayam dan minuman 2.450.000, beli ayam dan bahan dapur 980.000, beli gas 420.000, bayar kebersihan 75.000, kasir mencatat selisih 50.000",
+  },
+];
+
 export function TransactionInputPanel({
   rawInput,
   setRawInput,
   onLoadExample,
+  onLoadPreset,
   onAnalyze,
   isAnalyzing,
   analysisStep,
@@ -80,6 +100,25 @@ export function TransactionInputPanel({
         >
           {isAnalyzing ? "Menjalankan Agen..." : "Analisis dengan AI"}
         </button>
+      </div>
+
+      <div className="mt-4 border-t border-slate-100 pt-4">
+        <p className="mb-2 text-xs font-medium text-slate-500">
+          Preset demo satu klik
+        </p>
+        <div className="grid gap-2 sm:grid-cols-3">
+          {presets.map((preset) => (
+            <button
+              key={preset.label}
+              type="button"
+              onClick={() => onLoadPreset(preset.input)}
+              disabled={isAnalyzing}
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-xs font-medium leading-4 text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 disabled:cursor-wait disabled:opacity-60"
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   );

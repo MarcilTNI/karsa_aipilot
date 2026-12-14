@@ -5,6 +5,7 @@ import { AuditorInsightCard } from "@/src/components/dashboard/AuditorInsightCar
 import { ReviewTablePanel } from "@/src/components/dashboard/ReviewTablePanel";
 import { SummaryCards } from "@/src/components/dashboard/SummaryCards";
 import { TransactionInputPanel } from "@/src/components/dashboard/TransactionInputPanel";
+import { TopNavigation } from "@/src/components/navigation/TopNavigation";
 import type {
   CategoryType,
   DailyRecap,
@@ -192,7 +193,7 @@ export default function DashboardPage() {
     );
   }
 
-  async function analyzeInput() {
+  async function analyzeInput(rawInputOverride?: string) {
     setErrorMessage(null);
     setIsAnalyzing(true);
     setAnalysisStep(1);
@@ -200,7 +201,7 @@ export default function DashboardPage() {
     const request = fetch("/api/rekap/analyze", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ rawInput }),
+      body: JSON.stringify({ rawInput: rawInputOverride ?? rawInput }),
     });
 
     try {
@@ -241,6 +242,17 @@ export default function DashboardPage() {
     setSummaryText(null);
     setActionableTip(null);
     setErrorMessage(null);
+  }
+
+  function loadPreset(presetInput: string) {
+    setRawInput(presetInput);
+    setItems([]);
+    setIsApproved(false);
+    setRecapId(null);
+    setSummaryText(null);
+    setActionableTip(null);
+    setErrorMessage(null);
+    void analyzeInput(presetInput);
   }
 
   async function approveRecap() {
@@ -291,33 +303,7 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200/80 bg-white/90">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 lg:px-8">
-          <div className="flex items-center gap-3">
-            <div className="grid size-9 place-items-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm">
-              KP
-            </div>
-            <div>
-              <p className="text-base font-semibold tracking-tight">
-                KasPilot AI
-              </p>
-              <p className="text-xs text-slate-500">
-                Rekap kas harian yang lebih cepat
-              </p>
-            </div>
-          </div>
-          <div className="hidden items-center gap-2 rounded-full border border-violet-100 bg-violet-50 px-3 py-1.5 text-xs font-medium text-violet-700 sm:flex">
-            <span className="size-1.5 rounded-full bg-violet-500" />
-            AI Agent + Human Review
-          </div>
-          <div className="flex rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs font-medium">
-            <button className="rounded-md bg-white px-3 py-1.5 text-slate-900 shadow-sm">
-              Hari Ini
-            </button>
-            <button className="px-3 py-1.5 text-slate-500">Riwayat</button>
-          </div>
-        </div>
-      </header>
+      <TopNavigation />
 
       <main className="mx-auto max-w-[1440px] px-5 py-6 lg:px-8 lg:py-8">
         <div className="mb-5 flex items-end justify-between">
@@ -355,6 +341,7 @@ export default function DashboardPage() {
               rawInput={rawInput}
               setRawInput={setRawInput}
               onLoadExample={loadExample}
+              onLoadPreset={loadPreset}
               onAnalyze={analyzeInput}
               isAnalyzing={isAnalyzing}
               analysisStep={analysisStep}
