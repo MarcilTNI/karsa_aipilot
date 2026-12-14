@@ -37,3 +37,8 @@ create index if not exists idx_transaction_items_recap_id
 
 create index if not exists idx_daily_recaps_status
   on daily_recaps(status);
+
+-- Supabase API uses the anon role for browser-side history reads.
+-- These grants are required when tables are created through the SQL Editor.
+grant usage on schema public to anon, authenticated;
+grant select on table daily_recaps, transaction_items to anon, authenticated;

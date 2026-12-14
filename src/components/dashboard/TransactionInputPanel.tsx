@@ -14,7 +14,7 @@ const steps = [
   "Agen Auditor memeriksa kewajaran pos...",
 ];
 
-const presets = [
+export const DEMO_PRESETS = [
   {
     label: "Kedai Kopi Ramai",
     input:
@@ -107,7 +107,7 @@ export function TransactionInputPanel({
           Preset demo satu klik
         </p>
         <div className="grid gap-2 sm:grid-cols-3">
-          {presets.map((preset) => (
+          {DEMO_PRESETS.map((preset) => (
             <button
               key={preset.label}
               type="button"
