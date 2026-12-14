@@ -15,7 +15,7 @@ import type {
   TransactionItem,
 } from "@/src/lib/types/transaction";
 
-const INITIAL_ITEMS: TransactionItem[] = [
+const DEMO_INITIAL_ITEMS: TransactionItem[] = [
   {
     id: "tx-1",
     recap_id: "demo-recap",
@@ -92,7 +92,7 @@ const INITIAL_ITEMS: TransactionItem[] = [
 const PRESET_SCENARIOS = [
   {
     input: DEMO_PRESETS[0].input,
-    items: INITIAL_ITEMS,
+    items: DEMO_INITIAL_ITEMS,
     summary:
       "Kedai kopi mencatat penjualan yang kuat dengan pengeluaran bahan baku dan operasional yang masih wajar.",
     tip: "Pantau rasio biaya bahan baku agar margin tetap sehat.",
@@ -280,7 +280,7 @@ function getApiError(payload: unknown): string {
 
 export default function DashboardPage() {
   const [rawInput, setRawInput] = useState("");
-  const [items, setItems] = useState<TransactionItem[]>(INITIAL_ITEMS);
+  const [items, setItems] = useState<TransactionItem[]>([]);
   const [analysisStep, setAnalysisStep] = useState(0);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [isApproved, setIsApproved] = useState(false);
@@ -363,6 +363,15 @@ export default function DashboardPage() {
   }
 
   async function analyzeInput() {
+    const trimmedInput = rawInput.trim();
+
+    if (!trimmedInput) {
+      setErrorMessage(
+        "Catatan transaksi masih kosong. Isi transaksi sebelum dianalisis.",
+      );
+      return;
+    }
+
     setErrorMessage(null);
     setIsAnalyzing(true);
     setAnalysisStep(1);
@@ -370,7 +379,7 @@ export default function DashboardPage() {
     const request = fetch("/api/rekap/analyze", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ rawInput }),
+      body: JSON.stringify({ rawInput: trimmedInput }),
     });
 
     try {
