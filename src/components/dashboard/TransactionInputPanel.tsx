@@ -87,7 +87,7 @@ export function TransactionInputPanel({
           type="button"
           onClick={() => void onAnalyze()}
           disabled={isAnalyzing}
-          className="h-16 w-full rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-wait disabled:opacity-70 sm:h-11"
+          className="h-16 w-full rounded-xl bg-black px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 disabled:cursor-wait disabled:opacity-70 sm:h-11"
         >
           {isAnalyzing ? "Menjalankan Agen..." : "Analisis dengan AI"}
         </button>
