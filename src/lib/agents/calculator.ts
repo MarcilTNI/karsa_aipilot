@@ -17,7 +17,10 @@ export interface CalculatorResult {
  * user-reviewed transaction items.
  */
 export function calculateTransactions(
-  items: readonly TransactionItem[],
+  items: readonly Pick<
+    TransactionItem,
+    "type" | "amount" | "category" | "needs_review"
+  >[],
 ): CalculatorResult {
   const categoryTotals: Partial<Record<CategoryType, number>> = {};
   let totalIncome = 0;

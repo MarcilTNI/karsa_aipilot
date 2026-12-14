@@ -30,6 +30,19 @@ export interface TransactionItem {
   created_at: string;
 }
 
+export interface TransactionItemInput {
+  id?: string;
+  description: string;
+  type: TransactionType;
+  amount: number;
+  category: CategoryType;
+  ai_suggested_category?: CategoryType | null;
+  confidence?: number;
+  needs_review: boolean;
+  review_reason?: string | null;
+  is_verified_by_user?: boolean;
+}
+
 export interface DailyRecap {
   id: string;
   recap_date: string;

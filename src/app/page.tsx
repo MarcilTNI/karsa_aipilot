@@ -7,6 +7,7 @@ import { SummaryCards } from "@/src/components/dashboard/SummaryCards";
 import { TransactionInputPanel } from "@/src/components/dashboard/TransactionInputPanel";
 import type {
   CategoryType,
+  DailyRecap,
   TransactionItem,
 } from "@/src/lib/types/transaction";
 
@@ -87,8 +88,25 @@ const INITIAL_ITEMS: TransactionItem[] = [
   },
 ];
 
+interface RecapResponse {
+  recap: DailyRecap;
+}
+
 const wait = (duration: number) =>
   new Promise((resolve) => window.setTimeout(resolve, duration));
+
+function getApiError(payload: unknown): string {
+  if (
+    payload &&
+    typeof payload === "object" &&
+    "error" in payload &&
+    typeof payload.error === "string"
+  ) {
+    return payload.error;
+  }
+
+  return "Permintaan gagal. Silakan coba lagi.";
+}
 
 export default function DashboardPage() {
   const [rawInput, setRawInput] = useState(SAMPLE_INPUT);
@@ -96,6 +114,11 @@ export default function DashboardPage() {
   const [analysisStep, setAnalysisStep] = useState(0);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [isApproved, setIsApproved] = useState(false);
+  const [isApproving, setIsApproving] = useState(false);
+  const [recapId, setRecapId] = useState<string | null>(null);
+  const [summaryText, setSummaryText] = useState<string | null>(null);
+  const [actionableTip, setActionableTip] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const totals = useMemo(
     () =>
@@ -170,27 +193,94 @@ export default function DashboardPage() {
   }
 
   async function analyzeInput() {
+    setErrorMessage(null);
     setIsAnalyzing(true);
     setAnalysisStep(1);
-    await wait(650);
-    setAnalysisStep(2);
-    await wait(650);
-    setAnalysisStep(3);
-    await wait(650);
-    setItems(INITIAL_ITEMS);
-    setIsApproved(false);
-    setIsAnalyzing(false);
-    setAnalysisStep(0);
+
+    const request = fetch("/api/rekap/analyze", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ rawInput }),
+    });
+
+    try {
+      await wait(450);
+      setAnalysisStep(2);
+      await wait(450);
+      setAnalysisStep(3);
+
+      const response = await request;
+      const payload: unknown = await response.json();
+      if (!response.ok) {
+        throw new Error(getApiError(payload));
+      }
+
+      const recap = (payload as RecapResponse).recap;
+      setItems(recap.items ?? []);
+      setRecapId(recap.id);
+      setSummaryText(recap.ai_summary);
+      setActionableTip(recap.ai_tip);
+      setIsApproved(recap.status === "approved");
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Analisis gagal. Silakan coba lagi.",
+      );
+    } finally {
+      setIsAnalyzing(false);
+      setAnalysisStep(0);
+    }
   }
 
   function loadExample() {
     setRawInput(SAMPLE_INPUT);
     setItems(INITIAL_ITEMS);
     setIsApproved(false);
+    setRecapId(null);
+    setSummaryText(null);
+    setActionableTip(null);
+    setErrorMessage(null);
   }
 
-  function approveRecap() {
-    setIsApproved(true);
+  async function approveRecap() {
+    if (!recapId) {
+      setErrorMessage(
+        "Analisis dan simpan rekap terlebih dahulu sebelum menyetujui.",
+      );
+      return;
+    }
+
+    setErrorMessage(null);
+    setIsApproving(true);
+
+    try {
+      const response = await fetch("/api/rekap/approve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ recapId, items }),
+      });
+      const payload: unknown = await response.json();
+
+      if (!response.ok) {
+        throw new Error(getApiError(payload));
+      }
+
+      const recap = (payload as RecapResponse).recap;
+      setItems(recap.items ?? []);
+      setRecapId(recap.id);
+      setSummaryText(recap.ai_summary);
+      setActionableTip(recap.ai_tip);
+      setIsApproved(recap.status === "approved");
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Persetujuan gagal. Silakan coba lagi.",
+      );
+    } finally {
+      setIsApproving(false);
+    }
   }
 
   const categoryOptions = useMemo(
@@ -250,6 +340,15 @@ export default function DashboardPage() {
           flaggedCount={flaggedCount}
         />
 
+        {errorMessage && (
+          <div
+            role="alert"
+            className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+          >
+            {errorMessage}
+          </div>
+        )}
+
         <div className="mt-5 grid items-start gap-5 lg:grid-cols-[5fr_7fr]">
           <div className="grid gap-5">
             <TransactionInputPanel
@@ -264,6 +363,8 @@ export default function DashboardPage() {
               items={items}
               income={totals.income}
               expense={totals.expense}
+              summaryText={summaryText}
+              actionableTip={actionableTip}
             />
           </div>
           <ReviewTablePanel
@@ -274,6 +375,8 @@ export default function DashboardPage() {
             onRemove={removeItem}
             onApprove={approveRecap}
             isApproved={isApproved}
+            isApproving={isApproving}
+            canApprove={recapId !== null}
           />
         </div>
       </main>

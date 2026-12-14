@@ -3,7 +3,7 @@ import type {
   TransactionType,
 } from "@/src/lib/types/transaction";
 
-const CATEGORIES: readonly CategoryType[] = [
+export const TRANSACTION_CATEGORIES: readonly CategoryType[] = [
   "Penjualan Produk",
   "Jasa / Layanan",
   "Pemasukan Lainnya",
@@ -35,10 +35,12 @@ export interface ParserAgentOptions {
 const DEFAULT_API_URL = "https://api.openai.com/v1/chat/completions";
 const DEFAULT_MODEL = "gpt-4o-mini";
 
-function isCategory(value: unknown): value is CategoryType {
+export function isTransactionCategory(
+  value: unknown,
+): value is CategoryType {
   return (
     typeof value === "string" &&
-    CATEGORIES.includes(value as CategoryType)
+    TRANSACTION_CATEGORIES.includes(value as CategoryType)
   );
 }
 
@@ -55,7 +57,7 @@ function isParsedTransaction(value: unknown): value is ParsedTransactionItem {
     typeof item.amount === "number" &&
     Number.isFinite(item.amount) &&
     item.amount >= 0 &&
-    isCategory(item.suggested_category) &&
+    isTransactionCategory(item.suggested_category) &&
     typeof item.confidence === "number" &&
     Number.isFinite(item.confidence) &&
     item.confidence >= 0 &&
@@ -165,7 +167,7 @@ export async function parseTransactions(
           content: JSON.stringify({
             raw_text: rawText,
             business_context: businessContext,
-            categories: CATEGORIES,
+            categories: TRANSACTION_CATEGORIES,
             output_schema: {
               description: "string",
               type: "income | expense",

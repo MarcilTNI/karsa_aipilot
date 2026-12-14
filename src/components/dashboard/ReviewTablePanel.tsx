@@ -18,8 +18,10 @@ interface ReviewTablePanelProps {
   ) => void;
   onAdd: () => void;
   onRemove: (id: string) => void;
-  onApprove: () => void;
+  onApprove: () => void | Promise<void>;
   isApproved: boolean;
+  isApproving: boolean;
+  canApprove: boolean;
 }
 
 const formatRupiah = (value: number) =>
@@ -37,6 +39,8 @@ export function ReviewTablePanel({
   onRemove,
   onApprove,
   isApproved,
+  isApproving,
+  canApprove,
 }: ReviewTablePanelProps) {
   return (
     <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
@@ -197,10 +201,19 @@ export function ReviewTablePanel({
         <button
           type="button"
           onClick={onApprove}
-          disabled={isApproved || items.length === 0}
+          disabled={
+            isApproved ||
+            isApproving ||
+            !canApprove ||
+            items.length === 0
+          }
           className="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
         >
-          {isApproved ? "Sudah Disetujui" : "Setujui & Kunci Rekap"}
+          {isApproving
+            ? "Menyimpan..."
+            : isApproved
+              ? "Sudah Disetujui"
+              : "Setujui & Kunci Rekap"}
         </button>
       </footer>
     </section>

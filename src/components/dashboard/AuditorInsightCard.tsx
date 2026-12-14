@@ -7,6 +7,8 @@ interface AuditorInsightCardProps {
   items: TransactionItem[];
   income: number;
   expense: number;
+  summaryText?: string | null;
+  actionableTip?: string | null;
 }
 
 const formatRupiah = (value: number) =>
@@ -32,6 +34,8 @@ export function AuditorInsightCard({
   items,
   income,
   expense,
+  summaryText,
+  actionableTip,
 }: AuditorInsightCardProps) {
   const categoryTotals = items.reduce<Partial<Record<CategoryType, number>>>(
     (totals, item) => {
@@ -68,17 +72,27 @@ export function AuditorInsightCard({
 
       <div className="mt-4 rounded-xl border border-violet-100 bg-white/80 p-4">
         <p className="text-sm leading-6 text-slate-700">
-          Pemasukan hari ini sebesar{" "}
-          <strong className="tabular-nums text-slate-900">
-            {formatRupiah(income)}
-          </strong>
-          , dengan kas bersih{" "}
-          <strong className="tabular-nums text-emerald-700">
-            {formatRupiah(net)}
-          </strong>
-          . Pengeluaran tercatat {formatRupiah(expense)}.
+          {summaryText ?? (
+            <>
+              Pemasukan hari ini sebesar{" "}
+              <strong className="tabular-nums text-slate-900">
+                {formatRupiah(income)}
+              </strong>
+              , dengan kas bersih{" "}
+              <strong className="tabular-nums text-emerald-700">
+                {formatRupiah(net)}
+              </strong>
+              . Pengeluaran tercatat {formatRupiah(expense)}.
+            </>
+          )}
         </p>
       </div>
+
+      {actionableTip && (
+        <p className="mt-3 rounded-xl bg-violet-50 px-4 py-3 text-xs leading-5 text-violet-800">
+          <strong>Tip tindakan:</strong> {actionableTip}
+        </p>
+      )}
 
       <div className="mt-4">
         <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
