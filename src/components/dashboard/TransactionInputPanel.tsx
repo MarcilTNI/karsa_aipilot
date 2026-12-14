@@ -94,7 +94,7 @@ export function TransactionInputPanel({
         </button>
         <button
           type="button"
-          onClick={onAnalyze}
+          onClick={() => void onAnalyze()}
           disabled={isAnalyzing}
           className="flex-1 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-wait disabled:opacity-70"
         >

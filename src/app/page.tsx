@@ -365,7 +365,7 @@ export default function DashboardPage() {
     );
   }
 
-  async function analyzeInput(rawInputOverride?: string) {
+  async function analyzeInput() {
     setErrorMessage(null);
     setIsAnalyzing(true);
     setAnalysisStep(1);
@@ -373,7 +373,7 @@ export default function DashboardPage() {
     const request = fetch("/api/rekap/analyze", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ rawInput: rawInputOverride ?? rawInput }),
+      body: JSON.stringify({ rawInput }),
     });
 
     try {
