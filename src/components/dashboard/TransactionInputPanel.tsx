@@ -1,7 +1,6 @@
 interface TransactionInputPanelProps {
   rawInput: string;
   setRawInput: (value: string) => void;
-  onLoadExample: () => void;
   onLoadPreset: (rawInput: string) => void;
   onAnalyze: () => Promise<void>;
   isAnalyzing: boolean;
@@ -35,7 +34,6 @@ export const DEMO_PRESETS = [
 export function TransactionInputPanel({
   rawInput,
   setRawInput,
-  onLoadExample,
   onLoadPreset,
   onAnalyze,
   isAnalyzing,
@@ -61,7 +59,7 @@ export function TransactionInputPanel({
         value={rawInput}
         onChange={(event) => setRawInput(event.target.value)}
         rows={7}
-        placeholder="Contoh: Jual kopi susu 45 gelas 675rb..."
+        placeholder="Tulis penjualan, pembelian, biaya, atau pengambilan kas harian. AI akan mengelompokkan dan menganalisis transaksi."
         className="min-h-[160px] w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-[15px] leading-relaxed text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-100"
       />
 
@@ -84,19 +82,12 @@ export function TransactionInputPanel({
         </div>
       )}
 
-      <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-        <button
-          type="button"
-          onClick={onLoadExample}
-          className="h-11 rounded-xl border border-slate-200 px-4 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
-        >
-          Muat Contoh Data UMKM
-        </button>
+      <div className="mt-4">
         <button
           type="button"
           onClick={() => void onAnalyze()}
           disabled={isAnalyzing}
-          className="h-16 flex-1 rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-wait disabled:opacity-70 sm:h-11"
+          className="h-16 w-full rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-wait disabled:opacity-70 sm:h-11"
         >
           {isAnalyzing ? "Menjalankan Agen..." : "Analisis dengan AI"}
         </button>

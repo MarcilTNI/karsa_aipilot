@@ -15,9 +15,6 @@ import type {
   TransactionItem,
 } from "@/src/lib/types/transaction";
 
-const SAMPLE_INPUT =
-  "Jual kopi susu 45 gelas 675rb, beli susu UHT 120.000, bayar token listrik 100rb, beli es batu 15rb, ambil kas pribadi 50rb?";
-
 const INITIAL_ITEMS: TransactionItem[] = [
   {
     id: "tx-1",
@@ -282,7 +279,7 @@ function getApiError(payload: unknown): string {
 }
 
 export default function DashboardPage() {
-  const [rawInput, setRawInput] = useState(SAMPLE_INPUT);
+  const [rawInput, setRawInput] = useState("");
   const [items, setItems] = useState<TransactionItem[]>(INITIAL_ITEMS);
   const [analysisStep, setAnalysisStep] = useState(0);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -406,16 +403,6 @@ export default function DashboardPage() {
     }
   }
 
-  function loadExample() {
-    setRawInput(SAMPLE_INPUT);
-    setItems(INITIAL_ITEMS);
-    setIsApproved(false);
-    setRecapId(null);
-    setSummaryText(null);
-    setActionableTip(null);
-    setErrorMessage(null);
-  }
-
   function loadPreset(presetInput: string) {
     const preset = PRESET_SCENARIOS.find(
       (scenario) => scenario.input === presetInput,
@@ -520,7 +507,6 @@ export default function DashboardPage() {
             <TransactionInputPanel
               rawInput={rawInput}
               setRawInput={setRawInput}
-              onLoadExample={loadExample}
               onLoadPreset={loadPreset}
               onAnalyze={analyzeInput}
               isAnalyzing={isAnalyzing}
