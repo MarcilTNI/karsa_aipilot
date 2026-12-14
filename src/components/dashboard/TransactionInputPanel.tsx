@@ -42,10 +42,10 @@ export function TransactionInputPanel({
   analysisStep,
 }: TransactionInputPanelProps) {
   return (
-    <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
       <div className="mb-4 flex items-start justify-between gap-4">
         <div>
-          <p className="text-base font-semibold text-slate-900">
+          <p className="text-lg font-semibold text-slate-900">
             Catatan Transaksi Harian
           </p>
           <p className="mt-1 text-xs text-slate-500">
@@ -60,9 +60,9 @@ export function TransactionInputPanel({
       <textarea
         value={rawInput}
         onChange={(event) => setRawInput(event.target.value)}
-        rows={5}
+        rows={7}
         placeholder="Contoh: Jual kopi susu 45 gelas 675rb..."
-        className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-100"
+        className="min-h-[160px] w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-[15px] leading-relaxed text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-100"
       />
 
       {isAnalyzing && (
@@ -88,7 +88,7 @@ export function TransactionInputPanel({
         <button
           type="button"
           onClick={onLoadExample}
-          className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+          className="h-11 rounded-xl border border-slate-200 px-4 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
         >
           Muat Contoh Data UMKM
         </button>
@@ -96,7 +96,7 @@ export function TransactionInputPanel({
           type="button"
           onClick={() => void onAnalyze()}
           disabled={isAnalyzing}
-          className="flex-1 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-wait disabled:opacity-70"
+          className="h-11 flex-1 rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-wait disabled:opacity-70"
         >
           {isAnalyzing ? "Menjalankan Agen..." : "Analisis dengan AI"}
         </button>
@@ -113,7 +113,7 @@ export function TransactionInputPanel({
               type="button"
               onClick={() => onLoadPreset(preset.input)}
               disabled={isAnalyzing}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-xs font-medium leading-4 text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 disabled:cursor-wait disabled:opacity-60"
+              className="min-h-11 rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-[13px] font-medium leading-5 text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 disabled:cursor-wait disabled:opacity-60"
             >
               {preset.label}
             </button>

@@ -485,17 +485,17 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <TopNavigation />
 
-      <main className="mx-auto max-w-[1440px] px-5 py-6 lg:px-8 lg:py-8">
-        <div className="mb-5 flex items-end justify-between">
+      <main className="mx-auto max-w-[1600px] px-4 pb-24 pt-20 sm:px-6 lg:px-8 lg:pb-8 lg:pl-72 lg:pt-24">
+        <div className="mb-6 flex items-end justify-between">
           <div>
             <p className="mb-1 text-xs font-medium uppercase tracking-[0.16em] text-indigo-600">
               Workspace keuangan
             </p>
-            <h1 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               Rekap Kas Hari Ini
             </h1>
           </div>
-          <p className="hidden text-sm text-slate-500 sm:block">
+          <p className="hidden text-sm font-medium text-slate-500 sm:block">
             Senin, 14 Desember 2026
           </p>
         </div>
@@ -515,7 +515,7 @@ export default function DashboardPage() {
           </div>
         )}
 
-        <div className="mt-5 grid items-start gap-5 lg:grid-cols-[5fr_7fr]">
+        <div className="mt-5 grid items-start gap-5 lg:grid-cols-[42fr_58fr]">
           <div className="grid gap-5">
             <TransactionInputPanel
               rawInput={rawInput}

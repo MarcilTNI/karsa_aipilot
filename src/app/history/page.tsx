@@ -131,15 +131,15 @@ export default function HistoryPage() {
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <TopNavigation />
 
-      <main className="mx-auto max-w-[1440px] px-5 py-6 lg:px-8 lg:py-8">
-        <div className="mb-5">
+      <main className="mx-auto max-w-[1600px] px-4 pb-24 pt-20 sm:px-6 lg:px-8 lg:pb-8 lg:pl-72 lg:pt-24">
+        <div className="mb-6">
           <p className="mb-1 text-xs font-medium uppercase tracking-[0.16em] text-indigo-600">
             Arsip keuangan
           </p>
-          <h1 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Riwayat Rekap
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-base leading-relaxed text-slate-500">
             Ringkasan rekap harian yang sudah disetujui dan dikunci.
           </p>
         </div>
@@ -162,7 +162,7 @@ export default function HistoryPage() {
             </button>
           </div>
         ) : recaps.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-8 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-xs">
             <div className="mx-auto grid size-12 place-items-center rounded-full bg-slate-100 text-xl">
               ◌
             </div>
@@ -193,9 +193,9 @@ export default function HistoryPage() {
               />
             </section>
 
-            <section className="mt-5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+            <section className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
               <div className="border-b border-slate-100 px-5 py-4">
-                <p className="text-base font-semibold text-slate-900">
+                <p className="text-lg font-semibold text-slate-900">
                   Rekap disetujui
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
@@ -321,10 +321,10 @@ function SummaryTile({
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
       <p className="text-xs font-medium text-slate-500">{label}</p>
       <p
-        className={`mt-3 inline-block rounded-lg px-3 py-2 text-xl font-bold tabular-nums ${toneClasses[tone]}`}
+        className={`mt-4 text-3xl font-extrabold tracking-tight tabular-nums ${toneClasses[tone]}`}
       >
         {formatCurrency(value)}
       </p>
@@ -405,14 +405,14 @@ function RecapDetailPanel({
           {recap.ai_summary && (
             <div className="mt-5 rounded-xl border border-violet-100 bg-violet-50 p-4">
               <p className="text-xs font-semibold text-violet-700">Ringkasan AI</p>
-              <p className="mt-1 text-sm leading-6 text-slate-700">
+              <p className="mt-1 text-[15px] leading-relaxed text-slate-700">
                 {recap.ai_summary}
               </p>
             </div>
           )}
 
           <div className="mt-5">
-            <p className="text-sm font-semibold text-slate-900">
+            <p className="text-lg font-semibold text-slate-900">
               Item transaksi disetujui
             </p>
             <div className="mt-3 divide-y divide-slate-100 rounded-xl border border-slate-200">
@@ -463,7 +463,7 @@ function DetailMetric({
   return (
     <div className="rounded-xl bg-slate-50 p-3">
       <p className="text-xs text-slate-500">{label}</p>
-      <p className={`mt-1 text-sm font-semibold tabular-nums ${toneClasses[tone]}`}>
+      <p className={`mt-1 text-base font-semibold tabular-nums ${toneClasses[tone]}`}>
         {formatCurrency(value)}
       </p>
     </div>

@@ -1,79 +1,83 @@
-# Panduan Sistem Desain (`design.md`) — KasPilot AI
+# Design System & UI Specification — KasPilot AI
 
-## 1. Filosofi Visual: Modern, Clean, Tidak Monoton, & Lapang
-Antarmuka dirancang sebagai **ruang kerja keuangan modern (Modern Financial Workspace)**—bukan jendela chatbot dan bukan tabel akuntansi kaku yang padat.
+## 1. Filosofi Desain & Tujuan Revisi
+KasPilot AI adalah aplikasi web SaaS rekap kas harian UMKM berbasis *AI Agent + Human-in-the-Loop*. 
+Revisi desain ini berfokus murni pada **peningkatan keterbacaan (tipografi & skala), navigasi multi-halaman yang jelas, dan visualisasi tren arus kas bergaya grafik finansial**, tanpa mengubah logika backend, skema database Supabase, maupun alur kerja AI yang sudah berjalan.
 
-* **Anti-Scroll Utama (*Above-the-Fold Priority*):** Informasi paling krusial (Pemasukan, Pengeluaran, Selisih Kas, dan Status Pemeriksaan AI) wajib langsung terlihat di layar pertama tanpa perlu *scroll*.
-* **Lapang & Bernapas (*Generous Whitespace*):** Gunakan padding kartu minimal `20px–24px` (`p-5` hingga `p-6`), jarak antar-elemen grid `20px` (`gap-5`), dan lebar kontainer utama hingga `1440px` (`max-w-[1440px]`) agar tampilan terasa lega dan tidak sempit.
-* **Tidak Monoton:** Hindari tampilan serba putih datar atau serba abu-abu kusam. Gunakan lapisan permukaan (*surface elevation*) yang halus, aksen warna fungsional yang tegas untuk membedakan peran **AI** vs **Manusia**, serta bilah proporsi kategori visual.
-
----
-
-## 2. Palet Warna (Light-First Modern Slate & Emerald)
-
-| Peran Warna | Token / Tailwind Class | Kode Hex | Penggunaan |
-|---|---|---|---|
-| **Canvas Background** | `bg-slate-50` | `#F8FAFC` | Latar belakang utama halaman agar kartu putih terlihat menonjol |
-| **Card Surface** | `bg-white` | `#FFFFFF` | Permukaan kartu metrik, panel input, dan tabel kerja |
-| **Subtle Border** | `border-slate-200/80` | `#E2E8F0` | Garis tepi tipis 1px yang bersih |
-| **Primary Text** | `text-slate-900` | `#0F172A` | Judul, angka nominal utama, teks penting |
-| **Secondary Text** | `text-slate-500` | `#64748B` | Label kartu, tanggal, keterangan pendukung |
-| **Brand / Primary Action** | `indigo-600` → `indigo-700` | `#4F46E5` | Tombol utama ("Analisis dengan AI", "Setujui Rekap") |
-| **AI Indicator Accent** | `violet-50` / `violet-700` | `#7C3AED` | Badge *"Diusulkan AI"* dan kartu insight auditor AI |
-| **Income / Approved** | `emerald-50` / `emerald-600` | `#059669` | Angka pemasukan, selisih positif, status *Disetujui* |
-| **Expense** | `rose-50` / `rose-600` | `#E11D48` | Angka pengeluaran dan badge keluar |
-| **Human Review Warning** | `amber-50` / `amber-600` | `#D97706` | Sorotan lembut untuk item bertanda *"Perlu Dicek Manusia"* |
+- **Prinsip Utama:** Clean Fintech Minimalist, kontras tinggi, hierarki angka tegas, ramah mata saat dibuka pada layar laptop (termasuk resolusi tinggi / *zoom-out* 80%–90%) maupun layar ponsel.
+- **Mode Tampilan:** Light mode bersih sebagai default dengan dukungan kontras teks tajam (hindari teks abu-abu pudar yang sulit dibaca).
 
 ---
 
-## 3. Tipografi & Hierarki Angka
-* **Font Utama:** `Plus Jakarta Sans` atau `Inter` untuk judul dan teks antarmuka.
-* **Angka Keuangan:** Gunakan kelas `tabular-nums` (`font-variant-numeric: tabular-nums`) pada seluruh nominal Rupiah agar deretan angka sejajar rapi secara vertikal dan tidak bergeser saat diedit.
-* **Skala Ukuran:**
-  * Judul Halaman: `20px–24px` (`text-xl font-semibold tracking-tight`)
-  * Angka Kartu Metrik Utama: `26px–30px` (`text-2xl lg:text-3xl font-bold tabular-nums`)
-  * Judul Panel / Kartu: `15px–16px` (`text-base font-semibold`)
-  * Isi Tabel & Form: `14px` (`text-sm`)
-  * Badge Status & Label Kecil: `12px` (`text-xs font-medium`)
+## 2. Sistem Tipografi & Skala Ukuran (Diperbesar & Proporsional)
+Gunakan font utama **Plus Jakarta Sans** atau **Inter** dengan fitur `tabular-nums` pada seluruh nominal Rupiah agar deretan angka sejajar vertikal.
+
+- **Page Title (Judul Halaman Utama):** `24px–28px` (`text-2xl` / `text-3xl`), `font-bold`, `tracking-tight`, warna `#0F172A`.
+- **Section / Card Title:** `18px` (`text-lg`), `font-semibold`, warna `#0F172A`.
+- **KPI Hero Metric (Nominal Kartu Atas):** `28px–32px` (`text-3xl`), `font-extrabold`, `tabular-nums`.
+- **Body & Input Text (Catatan & Keterangan Transaksi):** Minimum `15px–16px` (`text-[15px]` / `text-base`), `leading-relaxed`, warna `#1E293B`.
+- **Table & Form Controls (Dropdown, Input Nominal):** Minimum `14px` (`text-sm`), tinggi minimum `40px` (`h-10`), dengan padding horizontal cukup agar teks seperti `"Pemasukan"` dan `"Pengeluaran"` **tidak pernah terpotong**.
+- **Badges & Helper Text:** Minimum `12px` (`text-xs`), `font-medium` — dilarang memakai ukuran di bawah `12px` (`text-[10px]` / `text-[11px]`).
 
 ---
 
-## 4. Struktur Tata Letak Dashboard Utama (1 Layar Tanpa Scroll Panjang)
-
-```text
-+-----------------------------------------------------------------------------------+
-| TOP BAR: Logo KasPilot AI  |  Badge "AI Agent + Human Review"  |  Tab: Hari Ini | Riwayat |
-+-----------------------------------------------------------------------------------+
-| BARIS 1 (4 KARTU METRIK UTAMA — LANGSUNG TERLIHAT DI ATAS)                        |
-| [ Pemasukan Hari Ini ]  [ Pengeluaran Hari Ini ]  [ Selisih Kas ]  [ Perlu Dicek ]|
-+-----------------------------------------------------------------------------------+
-| BARIS 2 (TWO-COLUMN SPACIOUS WORKSPACE — RASIO 5 : 7)                             |
-|                                                                                   |
-| KOLOM KIRI (40% - Input & Auditor AI)    | KOLOM KANAN (60% - Meja Review Manusia)|
-| +--------------------------------------+ | +------------------------------------+ |
-| | 1. Catatan Transaksi Harian          | | | Tabel Transaksi Terstruktur        | |
-| |    [Textarea lapang + Sample Button] | | | - Baris item + Badge Kategori      | |
-| |    [Tombol: Proses Agen AI]          | | | - Sorotan Amber jika Perlu Dicek   | |
-| +--------------------------------------+ | | - Dropdown Edit Kategori & Nominal | |
-| | 2. Catatan Auditor AI & Proporsi     | | +------------------------------------+ |
-| |    - Ringkasan singkat & peringatan  | | | STICKY FOOTER ACTION BAR:          | |
-| |    - Stacked bar kategori            | | | Status: Menunggu Persetujuan       | |
-| +--------------------------------------+ | | [ Setujui & Kunci Rekap Final ]    | |
-+------------------------------------------+----------------------------------------+
-```
+## 3. Palet Warna Semantik
+- **Canvas Background:** `#F8FAFC` (`slate-50`)
+- **Card Surface:** `#FFFFFF` dengan border halus `#E2E8F0` (`slate-200`) dan shadow lembut (`shadow-xs`).
+- **Primary Brand (Indigo/Violet Fintech):** `#4F46E5` (`indigo-600`), hover `#4338CA` (`indigo-700`), soft tint `#EEF2FF` (`indigo-50`).
+- **Pemasukan / Positif (Emerald):** Text `#047857` (`emerald-700`), Soft Fill `#ECFDF5` (`emerald-50`), Chart Line `#10B981`.
+- **Pengeluaran / Negatif (Rose):** Text `#BE123C` (`rose-700`), Soft Fill `#FFF1F2` (`rose-50`), Chart Line `#F43F5E`.
+- **Perlu Dicek / Human-in-the-Loop (Amber):** Text `#B45309` (`amber-700`), Soft Fill `#FFFBEB` (`amber-50`), Border `#FDE68A` (`amber-200`).
 
 ---
 
-## 5. Detail Interaksi Visual (*Micro-Interactions*)
-1. **Pembedaan Peran AI vs Manusia yang Jelas:**
-   * Setiap baris hasil ekstraksi menampilkan pill kecil `Usulan AI` berwarna ungu lembut (`bg-violet-50 text-violet-700`).
-   * Begitu pengguna mengubah kategori atau mencentang item, pill tersebut berubah menjadi `Terverifikasi` berwarna hijau lembut (`bg-emerald-50 text-emerald-700`).
-2. **Sorotan Item Ambigu (Tanpa Mengganggu):**
-   * Baris yang memiliki `needs_review = true` diberi latar `bg-amber-50/60` dan ikon peringatan kecil di samping keterangannya, disertai penjelasan singkat alasan AI menandainya (misal: *"Nominal terlihat tinggi dibanding item lain"*).
-3. **Status Loading AI yang Informatif (Pipeline Step Indicator):**
-   * Saat tombol **Proses Agen AI** diklik, tampilkan progres 3 tahap singkat secara berurutan agar juri melihat kerja agen di balik layar:
-     1. *Agen Parser membaca & mengelompokkan transaksi...*
-     2. *Kalkulator menghitung total & selisih kas...*
-     3. *Agen Auditor memeriksa kewajaran pos...*
-4. **Empty State yang Mengundang:**
-   * Saat dashboard baru dibuka dan belum ada transaksi, kolom kanan menampilkan ilustrasi/kartu panduan 3 langkah singkat serta tombol **"Muat Contoh Catatan Kedai Kopi"** agar pengguna langsung bisa mencoba dalam 1 klik.
+## 4. Arsitektur Navigasi Aplikasi
+Gantikan *header* minimalis dua tombol menjadi struktur navigasi aplikasi yang utuh dan mudah dijangkau:
+
+### A. Desktop: Left Sidebar (`w-64`, fixed/sticky) + Clean Top Context Bar
+- **Brand Header di Sidebar:** Logo ikon `KP` + nama **KasPilot AI** + subjudul *"Asisten Kas UMKM"*.
+- **Menu Navigasi Utama (dengan ikon jelas & padding nyaman):**
+  1. **Workspace Hari Ini** (Aktif default — input catatan, parser AI, tinjauan transaksi, dan persetujuan harian).
+  2. **Analisis & Tren Kas** (Halaman/tampilan khusus grafik tren harian/mingguan, perbandingan pemasukan vs pengeluaran, dan distribusi kategori).
+  3. **Riwayat Rekap** (Daftar rekap harian yang sudah dikunci beserta status auditnya).
+  4. **Pengaturan** (Profil usaha UMKM, daftar kategori kas, ambang batas nominal yang otomatis ditandai *Perlu Dicek*, dan preferensi tampilan).
+- **Status Badge di Top Bar:** Indikator ringkas *"AI Agent + Human Review"* dan tanggal aktif hari ini.
+
+### B. Mobile / Layar Sempit (`< 1024px`)
+- Sidebar otomatis berubah menjadi **Top Header + Drawer Menu** atau **Bottom Navigation Bar** 4 menu utama dengan tinggi minimum `60px`.
+
+---
+
+## 5. Komponen Utama & Visualisasi Data (Pengganti Progress Bar Statis)
+
+### 1. Empat Kartu KPI Utama (Top Summary Grid)
+Grid 4 kolom (`grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4`):
+- **Pemasukan Hari Ini**, **Pengeluaran Hari Ini**, **Selisih Kas**, dan **Item Perlu Dicek**.
+- Hilangkan blok latar warna tebal yang menutupi seluruh lebar nominal; ganti dengan **pill indikator perubahan** (misal `+12% vs kemarin`) serta **mini sparkline SVG** halus di sudut kartu agar terlihat modern seperti aplikasi finansial.
+
+### 2. Grafik Pergerakan Arus Kas (Financial Trend Area/Line Chart)
+Tambahkan komponen visualisasi grafik tren bergaya *stock/fintech chart* (menggunakan SVG responsif ringan atau `recharts` tanpa membebani performa):
+- **Lokasi:** 
+  - Ringkasan kompak di bagian atas/bawah *Catatan Auditor AI* (menggantikan atau melengkapi *progress bar* proporsi kategori yang terlalu tipis).
+  - Tampilan penuh pada menu **Analisis & Tren Kas**.
+- **Tampilan Grafik:**
+  - **Area / Line Chart** dengan gradien halus di bawah garis (hijau emerald untuk *Saldo Bersih / Pemasukan*, merah rose untuk *Pengeluaran*).
+  - **Sumbu X & Y jelas:** Label tanggal harian (7–14 hari terakhir) dan nominal singkat (`Rp 1jt`, `Rp 2,5jt`).
+  - **Interactive Tooltip:** Saat kursor diarahkan ke titik hari tertentu, muncul kartu kecil menampilkan tanggal, total pemasukan, total pengeluaran, dan selisih kas hari tersebut.
+  - **Filter Rentang Waktu:** Tombol segmen `7 Hari`, `14 Hari`, `30 Hari`.
+
+### 3. Split Workspace Dua Kolom (`5 : 7` atau `42% : 58%`)
+- **Kolom Kiri (Input & Auditor AI):**
+  - *Catatan Transaksi Harian:* Textarea lebih lega (`min-h-[160px]`, font `15px`), tombol utama **Analisis dengan AI** tinggi `44px`, dan tombol preset contoh UMKM dengan teks `13px–14px` yang tidak berdesakan.
+  - *Catatan Auditor AI:* Menampilkan ringkasan audit, *Tip Tindakan* beraksen indigo, serta breakdown kategori berbentuk list rapi dengan bar proporsi berlabel jelas (bukan bar tipis tanpa angka).
+- **Kolom Kanan (Tabel Tinjau Transaksi — Human-in-the-Loop):**
+  - Perlebar kolom **Tipe** minimal `135px` dan **Kategori** minimal `185px` agar teks dropdown terbaca utuh.
+  - Baris yang memiliki status `Perlu dicek` diberi latar `#FFFBEB` dengan garis aksen kiri `4px` berwarna `#F59E0B` agar langsung mencolok bagi pengguna.
+  - Footer tabel tetap (*sticky bottom* di dalam kartu) berisi status rekap dan tombol **Setujui & Kunci Rekap** ukuran besar (`h-11 px-6`).
+
+---
+
+## 6. Batasan Implementasi Styling
+- **JANGAN** mengubah nama kolom database, payload API `/api/...`, maupun logika parsing/auditor AI.
+- **JANGAN** memakai ukuran font di bawah `12px` di komponen mana pun.
+- Pastikan semua state yang sudah ada (loading, error banner, preset demo, edit baris transaksi, tambah baris, hapus baris, kunci rekap) tetap berfungsi 100%.

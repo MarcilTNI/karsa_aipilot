@@ -40,5 +40,32 @@ create index if not exists idx_daily_recaps_status
 
 -- Supabase API uses the anon role for browser-side history reads.
 -- These grants are required when tables are created through the SQL Editor.
-grant usage on schema public to anon, authenticated;
+grant usage on schema public to anon, authenticated, service_role;
 grant select on table daily_recaps, transaction_items to anon, authenticated;
+grant all on table daily_recaps, transaction_items to service_role;
+
+-- Browser history reads are limited to approved recaps.
+alter table public.daily_recaps enable row level security;
+alter table public.transaction_items enable row level security;
+
+drop policy if exists "Approved recaps are readable" on public.daily_recaps;
+create policy "Approved recaps are readable"
+  on public.daily_recaps
+  for select
+  to anon, authenticated
+  using (status = 'approved');
+
+drop policy if exists "Items from approved recaps are readable"
+  on public.transaction_items;
+create policy "Items from approved recaps are readable"
+  on public.transaction_items
+  for select
+  to anon, authenticated
+  using (
+    exists (
+      select 1
+      from public.daily_recaps
+      where daily_recaps.id = transaction_items.recap_id
+        and daily_recaps.status = 'approved'
+    )
+  );

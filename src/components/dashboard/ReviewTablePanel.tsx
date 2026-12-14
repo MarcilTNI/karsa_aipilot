@@ -43,10 +43,10 @@ export function ReviewTablePanel({
   canApprove,
 }: ReviewTablePanelProps) {
   return (
-    <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
       <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
         <div>
-          <p className="text-base font-semibold text-slate-900">
+          <p className="text-lg font-semibold text-slate-900">
             Tinjau Transaksi
           </p>
           <p className="mt-1 text-xs text-slate-500">
@@ -56,19 +56,19 @@ export function ReviewTablePanel({
         <button
           type="button"
           onClick={onAdd}
-          className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
+          className="h-10 rounded-lg border border-indigo-200 bg-indigo-50 px-3 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
         >
           + Tambah Baris
         </button>
       </div>
 
       <div className="max-h-[470px] overflow-auto">
-        <table className="w-full min-w-[780px] border-collapse text-sm">
+        <table className="w-full min-w-[920px] border-collapse text-sm">
           <thead className="sticky top-0 z-10 bg-slate-50/95 text-left text-xs font-medium text-slate-500 backdrop-blur">
             <tr>
               <th className="w-[34%] px-5 py-3">Keterangan</th>
-              <th className="w-[15%] px-3 py-3">Tipe</th>
-              <th className="w-[23%] px-3 py-3">Kategori</th>
+              <th className="min-w-[135px] px-3 py-3">Tipe</th>
+              <th className="min-w-[185px] px-3 py-3">Kategori</th>
               <th className="w-[18%] px-3 py-3">Nominal</th>
               <th className="w-[10%] px-3 py-3 text-right">Aksi</th>
             </tr>
@@ -78,10 +78,16 @@ export function ReviewTablePanel({
               <tr
                 key={item.id}
                 className={`border-t border-slate-100 ${
-                  item.needs_review ? "bg-amber-50/60" : "bg-white"
+                  item.needs_review
+                    ? "bg-amber-50"
+                    : "bg-white hover:bg-slate-50/60"
                 }`}
               >
-                <td className="px-5 py-3">
+                <td
+                  className={`px-5 py-3 ${
+                    item.needs_review ? "border-l-4 border-l-amber-400" : ""
+                  }`}
+                >
                   <input
                     value={item.description}
                     onChange={(event) =>
@@ -91,7 +97,7 @@ export function ReviewTablePanel({
                   />
                   <div className="mt-1.5 flex items-center gap-2">
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                      className={`rounded-full px-2 py-1 text-xs font-medium ${
                         item.is_verified_by_user
                           ? "bg-emerald-50 text-emerald-700"
                           : "bg-violet-50 text-violet-700"
@@ -100,7 +106,7 @@ export function ReviewTablePanel({
                       {item.is_verified_by_user ? "Terverifikasi" : "Usulan AI"}
                     </span>
                     {item.needs_review && (
-                      <span className="text-[10px] text-amber-700">
+                      <span className="text-xs font-medium text-amber-700">
                         Perlu dicek
                       </span>
                     )}
@@ -114,7 +120,7 @@ export function ReviewTablePanel({
                         type: event.target.value as TransactionType,
                       })
                     }
-                    className="w-full rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs text-slate-700 outline-none focus:border-indigo-400"
+                    className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-indigo-400"
                   >
                     <option value="income">Pemasukan</option>
                     <option value="expense">Pengeluaran</option>
@@ -128,7 +134,7 @@ export function ReviewTablePanel({
                         category: event.target.value as CategoryType,
                       })
                     }
-                    className="w-full rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs text-slate-700 outline-none focus:border-indigo-400"
+                    className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-indigo-400"
                   >
                     {categoryOptions.map((category) => (
                       <option key={category} value={category}>
@@ -137,7 +143,7 @@ export function ReviewTablePanel({
                     ))}
                   </select>
                   {item.needs_review && item.review_reason && (
-                    <p className="mt-1.5 max-w-[180px] text-[10px] leading-4 text-amber-700">
+                    <p className="mt-1.5 max-w-[180px] text-xs leading-5 text-amber-700">
                       {item.review_reason}
                     </p>
                   )}
@@ -156,10 +162,10 @@ export function ReviewTablePanel({
                           amount: Math.max(0, Number(event.target.value)),
                         })
                       }
-                      className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-7 pr-2 text-right text-xs font-medium tabular-nums text-slate-800 outline-none focus:border-indigo-400"
+                      className="h-10 w-full rounded-lg border border-slate-200 bg-white pl-7 pr-2 text-right text-sm font-medium tabular-nums text-slate-800 outline-none focus:border-indigo-400"
                     />
                   </div>
-                  <p className="mt-1 text-right text-[10px] tabular-nums text-slate-400">
+                  <p className="mt-1 text-right text-xs tabular-nums text-slate-500">
                     {formatRupiah(item.amount)}
                   </p>
                 </td>
@@ -207,7 +213,7 @@ export function ReviewTablePanel({
             !canApprove ||
             items.length === 0
           }
-          className="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+          className="h-11 rounded-xl bg-indigo-600 px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
         >
           {isApproving
             ? "Menyimpan..."
